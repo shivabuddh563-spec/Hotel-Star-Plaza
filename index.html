@@ -3,124 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Star Plaza | Direct Booking & Reviews</title>
+    <title>Hotel Star Plaza | Paharganj, New Delhi - Direct Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #d97706;
-            --dark: #111827;
-            --light: #f9fafb;
-            --text: #374151;
+            --gold: #d97706;
+            --gold-light: #fbbf24;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+            --muted: #64748b;
             --green: #16a34a;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: var(--light); color: var(--text); line-height: 1.5; }
-        
-        /* Header & Hero */
-        header { background: var(--dark); color: white; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 1.15rem; font-weight: 700; color: #fbbf24; }
-        .call-btn { background: var(--primary); color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
-        
-        .hero { background: linear-gradient(rgba(17,24,39,0.75), rgba(17,24,39,0.85)), url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80') center/cover; color: white; padding: 48px 16px; text-align: center; }
-        .hero h1 { font-size: 1.75rem; margin-bottom: 8px; }
-        .hero p { font-size: 0.95rem; color: #e5e7eb; margin-bottom: 18px; }
-        .badge { display: inline-block; background: rgba(251,191,36,0.2); border: 1px solid #fbbf24; color: #fbbf24; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 14px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 75px; }
 
-        /* Container & Cards */
-        .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-        h2 { font-size: 1.2rem; color: var(--dark); margin-bottom: 12px; }
+        /* Sticky Header */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+        .brand { display: flex; flex-direction: column; }
+        .logo { font-size: 1.15rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.5px; }
+        .sub-logo { font-size: 0.68rem; color: #cbd5e1; margin-top: -2px; }
+        .header-btn { background: var(--gold); color: white; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; }
 
-        /* Rooms */
-        .room-item { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-        .room-info h3 { font-size: 1rem; color: var(--dark); }
-        .room-info p { font-size: 0.82rem; color: #6b7280; }
-        .price { font-weight: 700; color: var(--primary); font-size: 1rem; }
+        /* Full Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, rgba(15,23,42,0.55), rgba(15,23,42,0.9)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80') center/cover;
+            color: white;
+            padding: 70px 20px 60px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid var(--gold-light);
+            color: var(--gold-light);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .hero h1 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+        .hero p { font-size: 0.92rem; color: #e2e8f0; max-width: 500px; margin: 0 auto 24px; }
+        .hero-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .btn-gold { background: var(--gold); color: white; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+        .btn-outline { background: transparent; border: 1.5px solid white; color: white; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 500; font-size: 0.92rem; }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: var(--dark-2);
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            padding: 14px 10px;
+            gap: 8px;
+        }
+        .trust-item strong { display: block; color: var(--gold-light); font-size: 0.95rem; }
+        .trust-item span { font-size: 0.72rem; color: #cbd5e1; }
+
+        /* Layout Container */
+        .container { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+        .section-title { margin-bottom: 16px; }
+        .section-title span { color: var(--gold); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title h2 { font-size: 1.45rem; color: var(--dark); font-weight: 700; }
+
+        /* Cards */
+        .card { background: var(--card); border-radius: 16px; padding: 22px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+
+        /* Room Cards with Photos */
+        .room-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .room-img { width: 100%; height: 190px; object-fit: cover; display: block; }
+        .room-body { padding: 16px; }
+        .room-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+        .room-title { font-size: 1.1rem; font-weight: 600; color: var(--dark); }
+        .room-price { font-size: 1.15rem; font-weight: 700; color: var(--gold); text-align: right; }
+        .room-price small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 400; }
+        .room-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+        .tag { background: #f1f5f9; color: #475569; font-size: 0.74rem; padding: 4px 9px; border-radius: 6px; }
+        .btn-select { width: 100%; background: var(--dark); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+
+        /* Amenities Grid */
+        .amenities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .amenity { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; }
+
+        /* Horizontal Gallery */
+        .gallery { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+        .gallery img { width: 220px; height: 150px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+
+        /* Nearby Places */
+        .nearby-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.88rem; }
+        .nearby-item:last-child { border-bottom: none; }
+        .dist { color: var(--gold); font-weight: 600; }
 
         /* Form */
-        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--dark); }
-        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 12px; font-size: 0.95rem; }
-        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; display: block; text-align: center; text-decoration: none; }
+        label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            background: #f8fafc;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-full { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: block; text-align: center; text-decoration: none; }
         .btn-wa { background: var(--green); color: white; }
-        .btn-primary { background: var(--primary); color: white; }
 
         /* Smart Review System */
-        .stars { display: flex; justify-content: center; gap: 10px; margin: 16px 0; font-size: 2.2rem; cursor: pointer; }
-        .star { color: #d1d5db; transition: 0.2s; }
-        .star.active { color: #f59e0b; }
+        .stars { display: flex; justify-content: center; gap: 12px; margin: 14px 0; font-size: 2.4rem; cursor: pointer; }
+        .star { color: #cbd5e1; transition: 0.2s; }
+        .star.active { color: #f59e0b; transform: scale(1.1); }
         .hidden { display: none; }
-        .feedback-box { background: #fffbeb; border: 1px solid #fcd34d; padding: 14px; border-radius: 8px; margin-top: 12px; }
+        .feedback-box { background: #fffbeb; border: 1px solid #fcd34d; padding: 16px; border-radius: 12px; margin-top: 12px; text-align: center; }
 
-        footer { text-align: center; padding: 20px; font-size: 0.8rem; color: #6b7280; }
-        footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        /* Bottom Sticky Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 10px 14px;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .bottom-bar a { padding: 11px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .bb-call { background: var(--dark); color: white; }
+        .bb-wa { background: var(--green); color: white; }
+
+        footer { text-align: center; padding: 24px 16px; font-size: 0.8rem; color: var(--muted); }
+        footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
     </style>
 </head>
 <body>
 
+<!-- Header -->
 <header>
-    <div class="logo">Hotel Star Plaza</div>
-    <a href="tel:07773097773" class="call-btn">📞 Call Now</a>
+    <div class="brand">
+        <div class="logo">Hotel Star Plaza</div>
+        <div class="sub-logo">Paharganj, New Delhi</div>
+    </div>
+    <a href="#booking" class="header-btn">Book Now</a>
 </header>
 
+<!-- Hero -->
 <section class="hero">
     <div class="badge">Direct Booking • 0% Commission</div>
-    <h1>Paharganj, New Delhi</h1>
-    <p>R.K. Ashram Metro Station & New Delhi Railway Station ke paas comfortable stay & rooftop restaurant.</p>
-    <a href="#booking" class="btn btn-primary" style="max-width: 240px; margin: 0 auto;">Book Direct & Save</a>
+    <h1>Comfort Stay in the Heart of New Delhi</h1>
+    <p>R.K. Ashram Metro & New Delhi Railway Station ke paas premium AC rooms, 24×7 front desk aur Rooftop Restaurant.</p>
+    <div class="hero-btns">
+        <a href="#booking" class="btn-gold">Reserve Your Room</a>
+        <a href="#rooms" class="btn-outline">Explore Rooms</a>
+    </div>
 </section>
 
+<!-- Trust Strip -->
+<div class="trust-strip">
+    <div class="trust-item">
+        <strong>2 Min</strong>
+        <span>R.K. Ashram Metro</span>
+    </div>
+    <div class="trust-item">
+        <strong>10 Min</strong>
+        <span>New Delhi Station</span>
+    </div>
+    <div class="trust-item">
+        <strong>24×7</strong>
+        <span>Open Check-in</span>
+    </div>
+</div>
+
 <div class="container">
-    <!-- Rooms -->
-    <div class="card">
-        <h2>Hamare Rooms (Best Direct Price)</h2>
-        <div class="room-item">
-            <div class="room-info">
-                <h3>Standard AC Room</h3>
-                <p>Free Wi-Fi • TV • 24 Hr Hot Water</p>
-            </div>
-            <div class="price">₹1,299*</div>
+
+    <!-- Rooms Section -->
+    <div id="rooms" style="margin-top: 10px;">
+        <div class="section-title">
+            <span>Accommodation</span>
+            <h2>Hamare Best Rooms</h2>
         </div>
-        <div class="room-item">
-            <div class="room-info">
-                <h3>Deluxe Family Room</h3>
-                <p>Spacious • Rooftop Dining Access</p>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" class="room-img" alt="Standard Room">
+            <div class="room-body">
+                <div class="room-top">
+                    <div class="room-title">Standard AC Room</div>
+                    <div class="room-price">₹1,299<small>per night*</small></div>
+                </div>
+                <p style="font-size:0.82rem; color:var(--muted);">Solo travellers aur couples ke liye saaf-suthra aur peaceful room.</p>
+                <div class="room-tags">
+                    <span class="tag">Free Wi-Fi</span>
+                    <span class="tag">AC</span>
+                    <span class="tag">Smart TV</span>
+                    <span class="tag">Hot Water</span>
+                </div>
+                <button class="btn-select" onclick="chooseRoom('Standard AC Room')">Is Room ko Book Karein →</button>
             </div>
-            <div class="price">₹1,899*</div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" class="room-img" alt="Deluxe Family Room">
+            <div class="room-body">
+                <div class="room-top">
+                    <div class="room-title">Deluxe Family Room</div>
+                    <div class="room-price">₹1,899<small>per night*</small></div>
+                </div>
+                <p style="font-size:0.82rem; color:var(--muted);">Family aur group stay ke liye bada room aur rooftop dining access.</p>
+                <div class="room-tags">
+                    <span class="tag">Spacious</span>
+                    <span class="tag">Rooftop Access</span>
+                    <span class="tag">AC & Wi-Fi</span>
+                    <span class="tag">24×7 Service</span>
+                </div>
+                <button class="btn-select" onclick="chooseRoom('Deluxe Family Room')">Is Room ko Book Karein →</button>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" class="room-img" alt="Super Deluxe Suite">
+            <div class="room-body">
+                <div class="room-top">
+                    <div class="room-title">Super Deluxe Suite</div>
+                    <div class="room-price">₹2,499<small>per night*</small></div>
+                </div>
+                <p style="font-size:0.82rem; color:var(--muted);">Modern interior, king-size bed aur extra comfort ke saath.</p>
+                <div class="room-tags">
+                    <span class="tag">King Bed</span>
+                    <span class="tag">City View</span>
+                    <span class="tag">Room Dining</span>
+                    <span class="tag">Free Wi-Fi</span>
+                </div>
+                <button class="btn-select" onclick="chooseRoom('Super Deluxe Suite')">Is Room ko Book Karein →</button>
+            </div>
         </div>
     </div>
 
-    <!-- Direct WhatsApp Booking -->
-    <div class="card" id="booking">
-        <h2>Direct WhatsApp Booking</h2>
-        <p style="font-size:0.85rem; margin-bottom:12px;">MakeMyTrip/Goibibo ka extra commission bachayein. Seedha hotel se confirm karein.</p>
-        
-        <label>Aapka Naam</label>
-        <input type="text" id="bName" placeholder="Apna naam likhein">
-        
-        <label>Check-in Date</label>
-        <input type="date" id="bDate">
-        
-        <label>Room Type</label>
-        <select id="bRoom">
-            <option value="Standard AC Room">Standard AC Room</option>
-            <option value="Deluxe Family Room">Deluxe Family Room</option>
-        </select>
-        
-        <label>Kitne Log (Guests)</label>
-        <select id="bGuests">
-            <option value="1 Guest">1 Guest</option>
-            <option value="2 Guests" selected>2 Guests</option>
-            <option value="3-4 Guests">3-4 Guests (Family)</option>
-        </select>
+    <!-- Amenities -->
+    <div class="card">
+        <div class="section-title">
+            <span>Facilities</span>
+            <h2>Hotel Amenities</h2>
+        </div>
+        <div class="amenities-grid">
+            <div class="amenity">🍽️ Rooftop Restaurant</div>
+            <div class="amenity">📶 High-Speed Wi-Fi</div>
+            <div class="amenity">❄️ Full AC Rooms</div>
+            <div class="amenity">🛎️ 24×7 Room Service</div>
+            <div class="amenity">🚕 Airport / Station Pickup</div>
+            <div class="amenity">🔒 Safe & Secure Stay</div>
+        </div>
+    </div>
 
-        <button class="btn btn-wa" onclick="sendBooking()">💬 WhatsApp par Room Book Karein</button>
+    <!-- Gallery -->
+    <div class="card">
+        <div class="section-title">
+            <span>Photos</span>
+            <h2>Inside Hotel Star Plaza</h2>
+        </div>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant">
+            <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=600&q=80" alt="Bedroom">
+            <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=600&q=80" alt="Lobby">
+        </div>
+    </div>
+
+    <!-- Direct Booking Form -->
+    <div class="card" id="booking">
+        <div class="section-title">
+            <span>0% Commission</span>
+            <h2>Direct WhatsApp Booking</h2>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">MakeMyTrip/Goibibo ke extra charge bachayein. Seedha reception se best rate confirm karein.</p>
+
+        <label>Aapka Naam</label>
+        <input type="text" id="bName" placeholder="Full Name">
+
+        <div class="form-row">
+            <div>
+                <label>Check-in Date</label>
+                <input type="date" id="bIn">
+            </div>
+            <div>
+                <label>Check-out Date</label>
+                <input type="date" id="bOut">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div>
+                <label>Room Type</label>
+                <select id="bRoom">
+                    <option value="Standard AC Room">Standard AC Room</option>
+                    <option value="Deluxe Family Room">Deluxe Family Room</option>
+                    <option value="Super Deluxe Suite">Super Deluxe Suite</option>
+                </select>
+            </div>
+            <div>
+                <label>Guests</label>
+                <select id="bGuests">
+                    <option value="1 Guest">1 Guest</option>
+                    <option value="2 Guests" selected>2 Guests</option>
+                    <option value="3-4 Guests">3-4 Guests</option>
+                    <option value="Family / Group">Family / Group</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-full btn-wa" onclick="sendBooking()">💬 WhatsApp par Room Book Karein</button>
+    </div>
+
+    <!-- Nearby Places -->
+    <div class="card">
+        <div class="section-title">
+            <span>Prime Location</span>
+            <h2>Nazdeeki Jagah (Distance)</h2>
+        </div>
+        <div class="nearby-item"><span>🚇 R.K. Ashram Metro Station</span><span class="dist">2 Min Walk</span></div>
+        <div class="nearby-item"><span>🚆 New Delhi Railway Station</span><span class="dist">10 Min</span></div>
+        <div class="nearby-item"><span>🛍️ Connaught Place (CP)</span><span class="dist">10 Min</span></div>
+        <div class="nearby-item"><span>🏛️ India Gate</span><span class="dist">15 Min</span></div>
+        <div class="nearby-item"><span>✈️ IGI Airport</span><span class="dist">35 Min</span></div>
     </div>
 
     <!-- Smart Review Growth System -->
     <div class="card" style="text-align: center;">
-        <h2>Aapka Stay Kaisa Raha?</h2>
-        <p style="font-size:0.85rem; color:#6b7280;">Humein rate karein (Reception QR Stand Demo):</p>
-        
-        <div class="stars" id="starContainer">
+        <div class="section-title" style="margin-bottom: 6px;">
+            <span>Smart QR Review Demo</span>
+            <h2>Aapka Stay Kaisa Raha?</h2>
+        </div>
+        <p style="font-size:0.84rem; color:var(--muted);">Apna experience rate karein:</p>
+
+        <div class="stars">
             <span class="star" onclick="rate(1)">★</span>
             <span class="star" onclick="rate(2)">★</span>
             <span class="star" onclick="rate(3)">★</span>
@@ -128,55 +367,57 @@
             <span class="star" onclick="rate(5)">★</span>
         </div>
 
-        <!-- 4-5 Star: Direct to Google -->
         <div id="goodReview" class="hidden feedback-box" style="background:#f0fdf4; border-color:#86efac;">
-            <p style="margin-bottom:10px; font-weight:600; color:#166534;">Shukriya! Kya aap humein Google par 5-Star review de sakte hain?</p>
-            <a id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Star+Plaza+Paharganj+New+Delhi" target="_blank" class="btn btn-primary">⭐ Google par Review Likhein</a>
+            <p style="margin-bottom:10px; font-weight:600; color:#166534; font-size:0.9rem;">Shukriya! Kya aap humein Google par 5-Star review de sakte hain?</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Star+Plaza+Paharganj+New+Delhi" target="_blank" class="btn-full" style="background:var(--gold); color:white;">⭐ Google par Review Likhein</a>
         </div>
 
-        <!-- 1-3 Star: Private Feedback to Owner -->
         <div id="badReview" class="hidden feedback-box">
-            <p style="margin-bottom:8px; font-size:0.88rem; color:#92400e;">Humein khed hai ki aapko koi dikkat hui. Kripya batayein, hum seedha manager ko inform karenge:</p>
-            <textarea id="feedbackText" rows="3" placeholder="Apni shikayat ya sujhav yahan likhein..."></textarea>
-            <button class="btn btn-wa" onclick="sendFeedback()">Seedha Manager ko WhatsApp Bhejein</button>
+            <p style="margin-bottom:8px; font-size:0.86rem; color:#92400e;">Humein khed hai ki aapko dikkat hui. Apni shikayat seedha manager ko WhatsApp karein:</p>
+            <textarea id="feedbackText" rows="3" placeholder="Apna sujhav ya shikayat likhein..."></textarea>
+            <button class="btn-full btn-wa" onclick="sendFeedback()">Seedha Manager ko Bhejein</button>
         </div>
     </div>
+
 </div>
 
 <footer>
-    5158, Main Bazar Rd, Paharganj, New Delhi<br>
+    <strong>Hotel Star Plaza</strong><br>
+    5158, Main Bazar Rd, Behind R.K. Ashram Metro Station, Paharganj, New Delhi<br><br>
     Demo Website • Developer: <a href="#">Sevaram</a>
 </footer>
 
+<!-- Floating Bottom Bar -->
+<div class="bottom-bar">
+    <a href="tel:07773097773" class="bb-call">📞 Call Reception</a>
+    <a href="#booking" class="bb-wa">💬 Book Direct</a>
+</div>
+
 <script>
-    const HOTEL_PHONE = "917773097773"; // Hotel Star Plaza Number
+    const HOTEL_PHONE = "917773097773";
+
+    function chooseRoom(roomName) {
+        document.getElementById('bRoom').value = roomName;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
 
     function sendBooking() {
         const name = document.getElementById('bName').value || "Guest";
-        const date = document.getElementById('bDate').value || "Not selected";
+        const checkIn = document.getElementById('bIn').value || "Not selected";
+        const checkOut = document.getElementById('bOut').value || "Not selected";
         const room = document.getElementById('bRoom').value;
         const guests = document.getElementById('bGuests').value;
 
-        const msg = `Namaste Hotel Star Plaza! Mujhe direct room booking chahiye:%0A• Naam: ${name}%0A• Check-in: ${date}%0A• Room: ${room}%0A• Guests: ${guests}%0AKripya best direct rate batayein.`;
+        const msg = `Namaste Hotel Star Plaza! Mujhe direct room booking chahiye:%0A• Naam: ${name}%0A• Check-in: ${checkIn}%0A• Check-out: ${checkOut}%0A• Room: ${room}%0A• Guests: ${guests}%0AKripya best direct rate batayein.`;
         window.open(`https://wa.me/${HOTEL_PHONE}?text=${msg}`, '_blank');
     }
 
     function rate(stars) {
-        const starEls = document.querySelectorAll('.star');
-        starEls.forEach((el, idx) => {
+        document.querySelectorAll('.star').forEach((el, idx) => {
             el.classList.toggle('active', idx < stars);
         });
-
-        const good = document.getElementById('goodReview');
-        const bad = document.getElementById('badReview');
-
-        if (stars >= 4) {
-            good.classList.remove('hidden');
-            bad.classList.add('hidden');
-        } else {
-            bad.classList.remove('hidden');
-            good.classList.add('hidden');
-        }
+        document.getElementById('goodReview').classList.toggle('hidden', stars < 4);
+        document.getElementById('badReview').classList.toggle('hidden', stars >= 4);
     }
 
     function sendFeedback() {
